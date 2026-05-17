@@ -187,14 +187,15 @@
 		reset-gpios = <&gpio0 40 GPIO_ACTIVE_HIGH>;
 		backlight = <&backlight>;
 		
+		/* Physical panel is portrait (142x428); rotation 90 -> 428x142 landscape FB */
 		height-mm = <66>;
 		width-mm = <21>;
 		format = "r5g6b5";
-		rotation = <270>;
+		rotation = <90>;
 
 		panel-timing {
-			hactive = <428>;
-			vactive = <142>;
+			hactive = <142>;
+			vactive = <428>;
 			hback-porch = <0>;
 			vback-porch = <0>;
 			clock-frequency = <0>;
