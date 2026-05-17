@@ -1,0 +1,3 @@
+# Merged into buildroot .config by scripts/apply-badge-linux.sh (Phase 2)
+BR2_PACKAGE_LIBEVDEV=y
+BR2_PACKAGE_EVTEST=y

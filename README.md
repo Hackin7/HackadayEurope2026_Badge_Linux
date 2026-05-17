@@ -12,6 +12,8 @@ Run Linux on the ESP32-S3 Communicator badge (16 MB flash, 8 MB PSRAM) using [es
 
 Pre-built binaries (if present) live in [`flash-bundle/`](flash-bundle/) — see `MANIFEST.txt` for offsets and SHA256.
 
+**Phase 2** (LCD console + keyboard): [`docs/PHASE-2-RUN.md`](docs/PHASE-2-RUN.md) — `.\scripts\rebuild-phase2-docker.ps1`
+
 ## Docs
 
 - [`docs/LINUX-BADGE.md`](docs/LINUX-BADGE.md) — main runbook  

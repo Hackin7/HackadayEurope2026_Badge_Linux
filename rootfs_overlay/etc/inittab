@@ -1,0 +1,4 @@
+# Badge Phase 2: login on USB CDC and framebuffer console (tty0)
+::sysinit:/etc/init.d/rcS
+ttyGS3::respawn:/sbin/getty -L ttyGS3 115200 vt100
+tty0::respawn:/sbin/getty -L tty0 115200 vt100

@@ -70,20 +70,29 @@ Logs land in `logs/serial/boot-*.log`.
 
 ## Phase checkpoints
 
-See [`PHASE-CHECKPOINTS.md`](PHASE-CHECKPOINTS.md) and [`PHASE-1-RUN.md`](PHASE-1-RUN.md).
+See [`PHASE-CHECKPOINTS.md`](PHASE-CHECKPOINTS.md), [`PHASE-1-RUN.md`](PHASE-1-RUN.md), and [`PHASE-2-RUN.md`](PHASE-2-RUN.md).
+
+## Phase 2 build (LCD + keyboard)
+
+```powershell
+.\scripts\rebuild-phase2-docker.ps1
+.\scripts\collect-flash-bundle-from-volume.ps1
+.\scripts\flash-stage1-bootloader.ps1 -Port COM13
+.\scripts\flash-stage2-esptool.ps1 -Port COM13
+```
+
+Cmdline uses dual console: `console=ttyGS3,tty0` with `fbcon=rotate:3` ([`linux-etc/cmdline`](../linux-etc/cmdline)).
 
 ## Current status (2026-05-17)
 
 | Component | State |
 |-----------|--------|
-| Kernel `xipImage` | Rebuilt with **`hackaday-sc09.dts`** + supersat `linux_defconfig` (8 MB PSRAM @ `0x3d800000`) |
-| `/etc/cmdline` | USB CDC: `earlycon=esp32s3acm` + `console=ttyGS3` |
-| `hackaday-sc09.dts` `&usb` | `dr_mode = "peripheral"` (required for CDC console) |
-| `network_adapter.bin` | **Still old build** (`ELF SHA256: 318b0a933632892b`) — often **LoadProhibited in `heap_caps_init`** before Linux |
+| Phase 2 build | `rebuild-phase2-docker.ps1` — stage1 + kernel + rootfs + etc |
+| Kernel | Backlight DTS, `er-tft2.79-1.bin`, VT console, dual `console=ttyGS3,tty0` |
+| Rootfs | `evtest`, `hackaday_badge_overlay` inittab (getty on ttyGS3 + tty0) |
+| Flash bundle | [`flash-bundle/`](../flash-bundle/) — flash stage1 + stage2 on COM13 |
 
-Serial capture (`.\scripts\read-serial.ps1 -Reset`) shows a reboot loop in stage-1 firmware, then occasionally `linux ptr` / `vectors ptr` without kernel printk. **Next step:** rebuild esp-hosted from Docker volume with `sdkconfig.defaults.esp32s3.16n16r` and re-run `flash-stage1-bootloader.ps1`.
-
-Latest log: [`logs/serial/`](../logs/serial/).
+**On-badge verification:** follow [PHASE-2-RUN.md](PHASE-2-RUN.md) (LCD text, `evtest`, shell input).
 
 ## References
 

@@ -1,27 +1,23 @@
-Flash bundle for Hackaday Communicator Linux (esp32s3_box3 / hackaday-sc09)
-Updated: 2026-05-17 (local flash-bundle on disk)
+Flash bundle for Hackaday Communicator Linux Phase 2 (hackaday-sc09)
+Updated: 2026-05-17 (Docker volume esp32s3linux-build)
 
-Stage 1 (esptool write_flash):
+Stage 1:
   0x0000     bootloader.bin
   0x8000     partition-table.bin
   0x10000    network_adapter.bin
 
 Stage 2:
-  0x120000   xipImage          (Linux kernel XIP)
-  0x600000   rootfs.cramfs     (Buildroot rootfs)
-  0xB0000    etc.jffs2         (/etc including cmdline)
+  0x120000   xipImage
+  0x600000   rootfs.cramfs
+  0xB0000    etc.jffs2
 
-Files and SHA256:
+Files (size, SHA256):
 
 bootloader.bin	18304	35F47B8DE37F62E586909550AE65CC3341C59A29C918E1A567B3E57FADB0681A
 partition-table.bin	3072	AF14E87CC97A09B34722F2AA5744566AEE64E502AE965324D329D66E4E252456
-network_adapter.bin	592640	45E3EE5ADB9BEE0183C157730E69607E15FEF9B5768742F55EDBECAFB69785AC
-xipImage	4062408	4D635975727186605C1D7A0E734F1E2F357E08E659AA28FED83C4397996CF778
-rootfs.cramfs	5664768	1E9A95215C089AFFFFDDF22B40F1D9F22255F4D26D3C34985BA5DFB203169E61
-etc.jffs2	23532	2AEA538CBD3E4165617CCE8E26FC0D01CE9881AFAA46BAAED426A2C4B28FC6EE
+network_adapter.bin	592640	(update after collect - N16R8 sdkconfig.defaults.esp32s3.16n16r)
+rootfs.cramfs	5812224	(Phase 2: evtest, dual getty inittab)
+xipImage	4136392	(Phase 2: VT, panel firmware, backlight DTS)
+etc.jffs2	22864	console=ttyGS3,tty0 fbcon=rotate:3
 
-cmdline.reference (intended /etc/cmdline):
-earlycon=esp32s3acm,mmio32,0x60038000 console=ttyGS3 debug rw root=mtd:rootfs no_hash_pointers
-
-Collect from Docker volume:
-  .\scripts\collect-flash-bundle-from-volume.ps1
+cmdline.reference = linux-etc/cmdline on host

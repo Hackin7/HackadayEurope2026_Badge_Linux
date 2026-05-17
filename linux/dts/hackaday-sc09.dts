@@ -14,13 +14,11 @@
 	/* Boot args from /etc/cmdline (JFFS2). USB CDC console on same COM port as ESP loader. */
 	chosen { };
 
-	/*
 	backlight: backlight {
 		compatible = "gpio-backlight";
 		gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
 		default-on;
 	};
-	*/
 
 	/* SAO port */
 	i2c0 {
@@ -187,7 +185,7 @@
 
 		dc-gpios = <&gpio0 39 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&gpio0 40 GPIO_ACTIVE_HIGH>;
-		/* backlight = <&backlight>; */
+		backlight = <&backlight>;
 		
 		height-mm = <66>;
 		width-mm = <21>;

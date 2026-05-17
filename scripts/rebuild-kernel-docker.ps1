@@ -1,23 +1,19 @@
-# Rebuild Linux kernel (xipImage) using badge files under linux/dts and linux/kernel.
+# Rebuild Linux kernel (xipImage) with badge DTS, defconfig, and panel firmware.
 param(
     [string]$DockerVolume = "esp32s3linux-build",
     [switch]$Detach
 )
 $ErrorActionPreference = "Stop"
-$BadgeHacking = Split-Path $PSScriptRoot -Parent
-$envFile = (Join-Path $BadgeHacking "esp32s3-linux\settings.cfg") -replace '\\', '/'
-$win = $BadgeHacking -replace '\\', '/'
+$RepoRoot = Split-Path $PSScriptRoot -Parent
+. "$PSScriptRoot\badge-docker-patch-mounts.ps1" -RepoRoot $RepoRoot
+Convert-ShellScriptToLf (Join-Path $PSScriptRoot "rebuild-kernel-docker.sh")
+Convert-ShellScriptToLf (Join-Path $PSScriptRoot "apply-badge-linux.sh")
+
 $sh = (Join-Path $PSScriptRoot "rebuild-kernel-docker.sh") -replace '\\', '/'
-
-# Ensure LF for shell script
-$c = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "rebuild-kernel-docker.sh")) -replace "`r`n", "`n"
-[IO.File]::WriteAllText((Join-Path $PSScriptRoot "rebuild-kernel-docker.sh"), $c)
-
 $dockerArgs = @(
     "--user", "1000:1000", "--network", "host",
-    "-v", "${DockerVolume}:/app",
-    "-v", "$win/linux/kernel/linux_defconfig:/patch/linux_defconfig:ro",
-    "-v", "$win/linux/dts/hackaday-sc09.dts:/patch/hackaday-sc09.dts:ro",
+    "-v", "${DockerVolume}:/app"
+) + $BadgePatchMounts + @(
     "-v", "${sh}:/rebuild-kernel.sh:ro",
     "esp32linuxbase", "/bin/bash", "/rebuild-kernel.sh"
 )

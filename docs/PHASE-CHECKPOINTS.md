@@ -31,8 +31,12 @@ Work stops after each phase until **you** verify and check the box below.
 
 ## Phase 2 — LCD + keyboard (only after Phase 1 signed off)
 
-- [ ] Display shows Linux output
-- [ ] Keyboard input works in shell or test app
+Implementation + Docker build complete (2026-05-17): see [PHASE-2-RUN.md](PHASE-2-RUN.md). Flash bundle collected.
+
+- [ ] `flash-stage1-bootloader.ps1` + `flash-stage2-esptool.ps1` on badge
+- [ ] Display shows Linux boot text / login (backlight on)
+- [ ] `evtest` shows TCA8418 key events
+- [ ] Keyboard input works in shell on USB and/or LCD
 
 **Your sign-off (date / notes):**
 

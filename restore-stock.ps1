@@ -10,7 +10,7 @@ if (-not (Test-Path $Image)) {
 }
 
 Write-Host "Restoring $Image to $Port (erase + write 16MB)..."
-esptool --chip esp32s3 --port $Port erase-flash
+esptool --chip esp32s3 --port $Port erase_flash
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-esptool --chip esp32s3 --port $Port --baud 1500000 write-flash 0 $Image
+esptool --chip esp32s3 --port $Port --baud 1500000 write_flash 0 $Image
 exit $LASTEXITCODE

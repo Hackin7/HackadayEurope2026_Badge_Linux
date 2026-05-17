@@ -1,1 +1,1 @@
-earlycon=esp32s3acm,mmio32,0x60038000 console=ttyACM1 debug rw root=mtd:rootfs no_hash_pointers
+earlycon=esp32s3acm,mmio32,0x60038000 console=ttyGS3,tty0 fbcon=rotate:3 debug rw root=mtd:rootfs no_hash_pointers
