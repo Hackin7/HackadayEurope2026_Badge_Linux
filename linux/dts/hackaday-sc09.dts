@@ -192,12 +192,14 @@
 		width-mm = <21>;
 		format = "r5g6b5";
 		rotation = <270>;
+		offset-x = <0>;
+		offset-y = <12>;
 
 		panel-timing {
 			hactive = <142>;
 			vactive = <428>;
 			hback-porch = <0>;
-			vback-porch = <12>;
+			vback-porch = <0>;
 			clock-frequency = <0>;
 			hfront-porch = <0>;
 			hsync-len = <0>;

@@ -1,4 +1,4 @@
-﻿Flash bundle from Docker volume: 2026-05-17T12:08:59.0249540+02:00
+﻿Flash bundle from Docker volume: 2026-05-17T12:19:06.9928988+02:00
 volume=esp32s3linux-build
 
 bootloader.bin	18304	35F47B8DE37F62E586909550AE65CC3341C59A29C918E1A567B3E57FADB0681A
@@ -11,7 +11,7 @@ partition-table.bin	3072	AF14E87CC97A09B34722F2AA5744566AEE64E502AE965324D329D66
   source: /app/build/esp-hosted/esp_hosted_ng/esp/esp_driver/network_adapter/build/partition_table/partition-table.bin
 rootfs.cramfs	5812224	42F76BADF1FEA8F476F54E51E1BC7A00E0BC66E0C5601F1A6065F0D81DFA5FD4
   source: /app/build/build-buildroot-esp32s3_box3/images/rootfs.cramfs
-xipImage	4136424	45CBD261E086725B03E85CD8D42120B9BB0A51CFC1F1C36AFE321C19072A7DD1
+xipImage	4136488	94C6072D05375388EA1D14CBE8900202D264504B50EBC4893B9489BB6315A9AA
   source: /app/build/build-buildroot-esp32s3_box3/images/xipImage
 
 cmdline.reference = intended /etc/cmdline for USB CDC console

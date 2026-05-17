@@ -333,6 +333,31 @@ static int panel_mipi_dbi_get_mode(struct mipi_dbi_dev *dbidev, struct drm_displ
 	return 0;
 }
 
+/* offset-x/y in DT match lvgl_setup.py (display coordinates, after rotation). */
+static void panel_mipi_dbi_apply_offsets(struct mipi_dbi_dev *dbidev, unsigned int rotation)
+{
+	struct device *dev = dbidev->drm.dev;
+	u32 ox = 0, oy = 0;
+
+	if (device_property_present(dev, "offset-x") ||
+	    device_property_present(dev, "offset-y")) {
+		device_property_read_u32(dev, "offset-x", &ox);
+		device_property_read_u32(dev, "offset-y", &oy);
+		switch (rotation) {
+		case 90:
+		case 270:
+			/* With MV set, panel X/Y are swapped vs CASET/RASET. */
+			dbidev->left_offset = oy;
+			dbidev->top_offset = ox;
+			break;
+		default:
+			dbidev->left_offset = ox;
+			dbidev->top_offset = oy;
+			break;
+		}
+	}
+}
+
 static int panel_mipi_dbi_spi_probe(struct spi_device *spi)
 {
 	struct device *dev = &spi->dev;
@@ -385,6 +410,13 @@ static int panel_mipi_dbi_spi_probe(struct spi_device *spi)
 	if (ret)
 		return ret;
 
+	/*
+	 * MicroPython: 8-bit SPI + rgb565_byte_swap. 16-bit SPI words reorder
+	 * bytes on ESP32 and leave fbcon text garbled even with swap_bytes.
+	 */
+	dbi->swap_bytes = true;
+	dbi->write_memory_bpw = 8;
+
 	if (device_property_present(dev, "write-only"))
 		dbi->read_commands = NULL;
 
@@ -393,6 +425,7 @@ static int panel_mipi_dbi_spi_probe(struct spi_device *spi)
 		return PTR_ERR(dbidev->driver_private);
 
 	device_property_read_u32(dev, "rotation", &rotation);
+	panel_mipi_dbi_apply_offsets(dbidev, rotation);
 
 	ret = panel_mipi_dbi_get_format(dev, formats, &bpp);
 	if (ret)
