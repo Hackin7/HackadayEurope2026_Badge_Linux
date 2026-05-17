@@ -6,6 +6,7 @@ $script:BadgePatchMounts = @(
     "-v", "$win/linux/kernel/linux_defconfig:/patch/linux_defconfig:ro",
     "-v", "$win/linux/dts/hackaday-sc09.dts:/patch/hackaday-sc09.dts:ro",
     "-v", "$win/linux/firmware/er-tft2.79-1.bin:/patch/er-tft2.79-1.bin:ro",
+    "-v", "$win/linux/patches/panel-mipi-dbi.c:/patch/panel-mipi-dbi.c:ro",
     "-v", "$win/linux/buildroot.fragment:/patch/buildroot.fragment:ro",
     "-v", "$win/rootfs_overlay:/patch/rootfs_overlay:ro",
     "-v", "$win/scripts/apply-badge-linux.sh:/apply-badge-linux.sh:ro"

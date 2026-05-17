@@ -7,6 +7,7 @@ export XTENSA_GNU_CONFIG=/app/build/xtensa-dynconfig/esp32s3.so
 BR_O=/app/build/build-buildroot-esp32s3_box3
 KDIR="$BR_O/build/linux-xtensa-6.11-esp32-tag"
 KDT="$KDIR/arch/xtensa/boot/dts"
+TINY="$KDIR/drivers/gpu/drm/tiny"
 BR_BOARD=/app/build/buildroot/board/espressif/esp32s3
 BADGE_OVERLAY="$BR_BOARD/hackaday_badge_overlay"
 
@@ -14,6 +15,8 @@ cp /patch/linux_defconfig "$BR_BOARD/box3_linux.config"
 cp /patch/hackaday-sc09.dts "$KDT/hackaday-sc09.dts"
 mkdir -p "$KDIR/firmware"
 cp /patch/er-tft2.79-1.bin "$KDIR/firmware/"
+
+cp /patch/panel-mipi-dbi.c "$TINY/panel-mipi-dbi.c"
 
 rm -rf "$BADGE_OVERLAY"
 cp -a /patch/rootfs_overlay "$BADGE_OVERLAY"
