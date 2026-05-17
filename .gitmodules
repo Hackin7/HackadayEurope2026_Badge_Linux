@@ -1,0 +1,3 @@
+[submodule "esp32s3-linux"]
+	path = esp32s3-linux
+	url = https://github.com/hpsaturn/esp32s3-linux.git

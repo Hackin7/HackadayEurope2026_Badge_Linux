@@ -1,0 +1,21 @@
+# Stock full-flash backup lives in ../backup/ (outside this repo)
+backup/
+
+# Serial boot captures
+logs/
+
+# Flash images (see flash-bundle/MANIFEST.txt; collect via scripts/)
+flash-bundle/*.bin
+flash-bundle/*.cramfs
+flash-bundle/*.jffs2
+
+# Local Docker build settings (copy from settings.cfg.default)
+esp32s3-linux/settings.cfg
+
+# esp32-linux-build tree (clone via submodule; build output is huge)
+esp32s3-linux/esp32-linux-build/build/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
